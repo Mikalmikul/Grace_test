@@ -1,1 +1,86 @@
+name: Build Grace
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Galaxy-rio/GraceLauncher
+          ref: 5b95a9de035fee2e38c3a0d90f19bcf32018f06c
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Apply padding patch
+        run: |
+          base64 -d <<'END' | gunzip | git apply
+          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
+          END
+      - run: bash ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grace-apk
+          path: app/build/outputs/apk/debug/*.apk
 
